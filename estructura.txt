@@ -1,0 +1,7 @@
+# Archivo: estructura.txt
+# Cada línea indica un arco: PADRE HIJO
+
+Lluvia Mantenimiento
+Lluvia Tren
+Mantenimiento Tren
+Tren Reunion

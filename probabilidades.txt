@@ -1,0 +1,47 @@
+# Nodo Lluvia (sin padres)
+NODO Lluvia
+VALORES ninguna ligera fuerte
+PROB
+ninguna 0.7
+ligera  0.2
+fuerte  0.1
+
+# Nodo Mantenimiento (padre: Lluvia)
+NODO Mantenimiento
+VALORES no si
+PARENTS Lluvia
+PROB
+ninguna no 0.9
+ninguna si 0.1
+ligera  no 0.8
+ligera  si 0.2
+fuerte  no 0.9
+fuerte  si 0.1
+
+# Nodo Tren (padres: Lluvia, Mantenimiento)
+NODO Tren
+VALORES puntual retrasado
+PARENTS Lluvia Mantenimiento
+PROB
+ninguna no puntual   0.9
+ninguna no retrasado 0.1
+ninguna si puntual   0.6
+ninguna si retrasado 0.4
+ligera  no puntual   0.7
+ligera  no retrasado 0.3
+ligera  si puntual   0.5
+ligera  si retrasado 0.5
+fuerte  no puntual   0.5
+fuerte  no retrasado 0.5
+fuerte  si puntual   0.4
+fuerte  si retrasado 0.6
+
+# Nodo Reunion (padre: Tren)
+NODO Reunion
+VALORES asiste falta
+PARENTS Tren
+PROB
+puntual   asiste 0.9
+puntual   falta  0.1
+retrasado asiste 0.6
+retrasado falta  0.4
